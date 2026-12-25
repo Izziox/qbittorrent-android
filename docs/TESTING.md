@@ -2,7 +2,7 @@
 
 ## 自动化（`test.yml`）
 
-1. **patch-check**：对 4.3.9 / 4.6.7 / 5.2.3 / 5.3.0 / 5.3.1 的官方源码试打移植补丁，
+1. **patch-check**：对 4.3.9 / 4.6.7 / 5.2.3 / 5.3.0 / 5.3.1 / 5.3.2 的官方源码试打移植补丁，
    断言关键标记（共享库化、JNI 桥接、翻译可选化、rcc `--no-zstd`、异常兜底），
    防止升级 qBittorrent 版本时补丁失效（5.2.4 补丁集与 5.2.3 相同，未单列）
 2. **unit-tests**：JVM 单元测试（`./gradlew test`），覆盖 `QbtConfig` 的配置写入/改写/端口校验
@@ -25,14 +25,21 @@ APK artifact 保留 90 天。只有 APK 内容真的改了（Java / qb 补丁 / 
 
 ## 真机功能测试
 
-`ci/smoke-functional.sh` 覆盖模拟器无法验证的 BT 行为：
+`ci/smoke-functional.sh` 覆盖模拟器无法验证的 BT 行为。脚本支持指定设备、期望版本，
+每次运行会停止三个 qBittorrent 包，只启动命令行指定的包，避免默认 WebUI 端口冲突，
+并自动清理 forward/reverse、临时文件和测试种子：
 
 ```bash
-ANDROID_SERIAL=<serial> WEBSEED_PORT=18899 \
-  bash ci/smoke-functional.sh com.qbittorrent.android 8080
+  ANDROID_SERIAL=<serial> WEBSEED_PORT=18899 \
+  bash ci/smoke-functional.sh <包名> <qBittorrent版本> 8080
+
+例如：
+
+  ANDROID_SERIAL=966f1039 bash ci/smoke-functional.sh \
+    com.qbittorrent.android.qb439 4.3.9 8080
 ```
 
-前置：设备已连接（`adb devices` 可见），应用已安装且 WebUI 已就绪。
+前置：设备已连接（`adb devices` 可见），应用已安装。脚本会负责启动目标包并等待 WebUI 就绪。
 
 测试内容：
 
@@ -43,7 +50,7 @@ ANDROID_SERIAL=<serial> WEBSEED_PORT=18899 \
 
 Windows 下运行需注意：
 
-- `python3` 用 `py -3`；jq 用 Windows 版；`pkill -f` 需用只匹配 python.exe 的替代实现
-- 原生 curl / Python 不识别 MSYS 的 `/tmp`，要么替换为 Windows 临时目录，要么在 WSL/Git Bash
-  内配好对应工具
-- `WEBSEED_PORT` 避开 8899（历史残留监听可能占用）
+- 脚本会自动选择 `python3`、`python` 或 `py -3`
+- 临时文件放在 `SMOKE_TMP_DIR` 或系统临时目录，HTTP 服务按 PID 清理
+- 建议在 Git Bash 中运行，并用 `ANDROID_SERIAL` 指定设备
+- 默认 WebSeed 端口按脚本进程动态选择，也可以用 `WEBSEED_PORT` 指定
