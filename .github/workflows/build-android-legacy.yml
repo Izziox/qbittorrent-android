@@ -218,7 +218,7 @@ jobs:
           KEYSTORE_B64: ${{ secrets.QBT_KEYSTORE_BASE64 }}
         run: |
           if [ -z "$KEYSTORE_B64" ]; then
-            echo "::warning::鏈厤缃?QBT_KEYSTORE_BASE64, 鏈鍥為€€ debug 绛惧悕"
+            echo "::warning::QBT_KEYSTORE_BASE64 not configured, using debug signing"
             exit 0
           fi
           printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
@@ -228,7 +228,7 @@ jobs:
             echo "QBT_KEY_ALIAS=${{ secrets.QBT_KEY_ALIAS }}"
             echo "QBT_KEY_PASSWORD=${{ secrets.QBT_KEY_PASSWORD }}"
           } >> "$GITHUB_ENV"
-          echo "宸叉敞鍏ユ寮忕鍚嶉厤缃?
+          echo "Release signing configuration loaded"
 
       - name: Build APK (${{ steps.params.outputs.flavor }}, legacy)
         run: |
