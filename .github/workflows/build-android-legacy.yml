@@ -141,6 +141,17 @@ jobs:
 
       - name: Build Docker image (legacy unwinder)
         run: |
+          docker build -f Dockerfile.qt -t qt-runtime-legacy:${{ matrix.version }} \
+            --build-arg QT_KIND=qt5 \
+            --build-arg QT_VERSION=${{ steps.params.outputs.qt_version }} \
+            --build-arg ANDROID_API=28 \
+            .
+          mkdir -p build-output/qt
+          docker create --name qt-legacy-out-${{ matrix.version }} qt-runtime-legacy:${{ matrix.version }}
+          docker cp qt-legacy-out-${{ matrix.version }}:/output/lib/. ./build-output/qt/
+          docker rm qt-legacy-out-${{ matrix.version }}
+          ls -lh build-output/qt/
+
           docker build -t qbittorrent-android-legacy:${{ matrix.version }} \
             --build-arg QT_KIND=${{ steps.params.outputs.qt_kind }} \
             --build-arg QT_VERSION=${{ steps.params.outputs.qt_version }} \
@@ -171,7 +182,7 @@ jobs:
           cp $(ls build-output/libqbt*.so | head -1) "$JNILIBS/libqbt.so"
           cp build-output/libtorrent-rasterbar.so "$JNILIBS/"
           cp build-output/libc++_shared.so "$JNILIBS/"
-          THIRD=third-party/${{ steps.params.outputs.qt_kind }}/arm64-v8a
+          THIRD=build-output/qt
           test -d "$THIRD" || { echo "缂哄皯 $THIRD"; exit 1; }
           cp "$THIRD"/*.so "$JNILIBS/"
           ls -lh "$JNILIBS"
