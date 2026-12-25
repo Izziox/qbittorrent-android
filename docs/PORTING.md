@@ -6,7 +6,7 @@
 ## 组件构成
 
 1. **Qt 运行时库**（源码重编，产物入库复用）
-   - 4.3.9 / 4.6.7 使用 Qt 5.15.2；5.2.3 / 5.2.4 / 5.3.0 / 5.3.1 使用 Qt 6.6.3
+   - 4.3.9 / 4.6.7 使用 Qt 5.15.2；5.2.3 / 5.2.4 / 5.3.0 / 5.3.1 / 5.3.2 使用 Qt 6.6.3
      （qb 5.x 要求 Qt ≥ 6.6，交叉编译需 `QT_HOST_PATH`）
    - 运行库由 `build-qt.yml` + `Dockerfile.qt` 从源码编译 qtbase（只编 Core/Network/Sql/Xml
      + tls/sqldrivers 插件），产物提交在 `third-party/qt5|qt6/arm64-v8a/`，
@@ -16,7 +16,7 @@
      （moc/rcc/uic）来编 libqbt，运行期用的是 `third-party/` 里那份
 
 2. **libtorrent**
-   - qb 4.3.9 → 1.2.20；qb 4.6.7 → 2.0.10；qb 5.2.3 / 5.2.4 / 5.3.0 / 5.3.1 → 2.0.14
+   - qb 4.3.9 → 1.2.20；qb 4.6.7 → 2.0.10；qb 5.2.3 / 5.2.4 / 5.3.0 / 5.3.1 / 5.3.2 → 2.0.14
    - 必须用 `git clone --recursive` 获取源码（release tarball 缺 try_signal 等子模块）
    - 交叉编译目标 `arm64-v8a`，动态链接 `libc++_shared.so`
 
@@ -105,7 +105,7 @@
 
 - **qb 4.3.9**：新 clang 将 narrowing 聚合初始化视为错误，libtorrent 1.2.20 追加
   `-Wno-error=c++11-narrowing*`；`execinfo.h` 在 Android 不可用，关闭 STACKTRACE
-- **qb 5.2.3 / 5.2.4 / 5.3.0 / 5.3.1**：使用 boost::stacktrace（未编译该模块），关闭 STACKTRACE
+- **qb 5.2.3 / 5.2.4 / 5.3.0 / 5.3.1 / 5.3.2**：使用 boost::stacktrace（未编译该模块），关闭 STACKTRACE
 
 ## 8. 添加种子闪退（Boost 异常跨 DSO 未捕获）
 
@@ -127,7 +127,7 @@ backtrace: TorrentDescriptor::parse / load  <-  TorrentsController::addAction
 的 error_code 版本 API（`lt::parse_magnet_uri(url, params, ec)`、`lt::bdecode(data, ec, ...)`），
 不抛异常；只有 qb 5.x 新引入的 `TorrentDescriptor` 用的是抛异常的封装
 （`lt::parse_magnet_uri(string)` / `lt::load_torrent_buffer(...)`），才踩到静态 Boost 构建下
-「跨 DSO 异常类型身份不一致」的坑。补丁加在 5.2.3 / 5.2.4 / 5.3.0 / 5.3.1 上
+「跨 DSO 异常类型身份不一致」的坑。补丁加在 5.2.3 / 5.2.4 / 5.3.0 / 5.3.1 / 5.3.2 上
 （`ci/patches/<版本>/050-torrentdescriptor-catchall.patch`）。
 
 **解决**：给这五处各补 `catch (const std::exception &)` + `catch (...)`。

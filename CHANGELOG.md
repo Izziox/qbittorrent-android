@@ -1,6 +1,14 @@
 # 更新日志
 
-版本号与应用内「设置 → 关于」显示的一致。发布资产见 [Releases](https://github.com/Yizhou147/qbittorrent-android/releases)。
+版本号与应用内「设置 → 关于」显示的一致。发布资产见 [Releases](https://github.com/Izziox/qbittorrent-android/releases)。
+
+## main（未发布）
+
+- 新增 qBittorrent **5.3.2** 支持（libtorrent 2.0.14 / Qt 6.6.3 / C++20）
+- 三个当前版本 4.3.9 / 4.6.7 / 5.3.2 使用官方 VueTorrent 2.40.0，并默认简体中文
+- 真机测试脚本现在会先停止三个 qBittorrent 包，只启动目标版本，避免三个版本共用 8080 端口时串到其他 WebUI
+- 小米 14 真机复测 4.3.9 / 4.6.7 / 5.3.2 全部通过种子往返、离线 WebSeed 下载、SHA1 校验、VueTorrent 中文资源和非法输入回归
+- 首次启动会初始化配置文件并启动 WebUI，通常需要 10–30 秒，这是正常的初始化流程
 
 ## v1.2.3 (2026-11-24)
 

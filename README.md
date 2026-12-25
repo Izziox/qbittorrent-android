@@ -10,14 +10,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yizhou147/qbittorrent-android/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Yizhou147/qbittorrent-android?label=release&color=blue" alt="Release"></a>
-  <a href="https://github.com/Yizhou147/qbittorrent-android/actions/workflows/build-android.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/Yizhou147/qbittorrent-android/build-android.yml?branch=main&label=build" alt="Build"></a>
-  <a href="https://github.com/Yizhou147/qbittorrent-android/releases">
-    <img src="https://img.shields.io/github/downloads/Yizhou147/qbittorrent-android/total?label=downloads" alt="Downloads"></a>
+  <a href="https://github.com/Izziox/qbittorrent-android/releases/latest">
+    <img src="https://img.shields.io/github/v/release/Izziox/qbittorrent-android?label=release&color=blue" alt="Release"></a>
+  <a href="https://github.com/Izziox/qbittorrent-android/actions/workflows/build-android.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/Izziox/qbittorrent-android/build-android.yml?branch=main&label=build" alt="Build"></a>
+  <a href="https://github.com/Izziox/qbittorrent-android/releases">
+    <img src="https://img.shields.io/github/downloads/Izziox/qbittorrent-android/total?label=downloads" alt="Downloads"></a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/Yizhou147/qbittorrent-android?label=license" alt="License"></a>
+    <img src="https://img.shields.io/github/license/Izziox/qbittorrent-android?label=license" alt="License"></a>
 </p>
 
 <p align="center">
@@ -26,16 +26,16 @@
 
 ## 简介
 
-将 [qBittorrent](https://github.com/qbittorrent/qBittorrent) 移植到Android 设备，本地运行，通过内置 WebUI 管理下载。内置 [VueTorrent](https://github.com/Yizhou147/VueTorrent)
-2.34.0 中文默认版，可切换回原生 WebUI；支持多个 qBittorrent 版本以独立包名共存。
+将 [qBittorrent](https://github.com/qbittorrent/qBittorrent) 移植到 Android 设备，本地运行，通过内置 WebUI 管理下载。内置官方 [VueTorrent](https://github.com/WDaan/VueTorrent)
+2.40.0 中文默认版，可切换回原生 WebUI；支持多个 qBittorrent 版本以独立包名共存。
 
 ## 下载
 
-当前 [release v1.2.3](https://github.com/Yizhou147/qbittorrent-android/releases/tag/v1.2.3)：
+当前 [release v1.2.3](https://github.com/Izziox/qbittorrent-android/releases/tag/v1.2.3) 仍提供 4.3.9 / 4.6.7 / 5.3.1；main 分支已支持 5.3.2，可通过 GitHub Actions 构建：
 
 | 版本 | 包名 | 应用名 | 说明 |
 |---|---|---|---|
-| **5.3.1** | `com.qbittorrent.android` | qBittorrent | 最新，推荐 |
+| **5.3.2** | `com.qbittorrent.android` | qBittorrent | 最新构建，推荐 |
 | 4.6.7 | `com.qbittorrent.android.qb467` | qBittorrent 4.6.7 | Qt5 + libtorrent 2.0 |
 | 4.3.9 | `com.qbittorrent.android.qb439` | qBittorrent 4.3.9 | Qt5 + libtorrent 1.2 |
 
@@ -49,7 +49,7 @@
 ## 功能特性
 
 - 完整 qBittorrent 功能，通过 WebUI 操作
-- 内置 VueTorrent 2.34.0 中文默认 WebUI，可切换原生 WebUI
+- 内置 VueTorrent 2.40.0 中文默认 WebUI，可切换原生 WebUI
 - 支持 BT / 磁力链接 / 种子文件上传
 - 可自定义 WebUI 端口与默认下载目录
 - 多版本并存（独立包名，互不影响）
@@ -57,7 +57,7 @@
 
 ## 快速开始
 
-1. 安装 APK 并打开，等待初始化完成（约 10–30 秒）
+1. 安装 APK 并打开。首次启动会初始化配置文件并启动 WebUI，通常需要 10–30 秒，请保持应用打开
 2. 默认地址 `http://localhost:8080`，用户名 `admin`，密码 `adminadmin`
 3. 修改语言：WebUI → 设置 → WebUI → 语言
 
@@ -82,7 +82,7 @@
 
 - [qBittorrent](https://github.com/qbittorrent/qBittorrent) / [libtorrent](https://www.libtorrent.org/)
   / [Qt](https://www.qt.io/) / [OpenSSL](https://www.openssl.org/)
-- [VueTorrent](https://github.com/WDaan/VueTorrent)（本项目使用其中文默认版 fork 2.34.0）
+- [VueTorrent](https://github.com/WDaan/VueTorrent)（本项目使用官方 2.40.0，并将默认语言设为简体中文）
 
 ## 许可证
 

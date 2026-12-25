@@ -211,7 +211,7 @@ public class MainActivity extends AppCompatActivity {
     private void startPortPolling() {
         if (polling) return;
         polling = true;
-        showLoading("正在启动 qBittorrent...");
+        showLoading("正在初始化配置与 WebUI，首次启动通常需要 10–30 秒...");
 
         new Thread(() -> {
             SharedPreferences prefs = getSharedPreferences("qbt_prefs", MODE_PRIVATE);
@@ -229,7 +229,7 @@ public class MainActivity extends AppCompatActivity {
                     try {
                         Thread.sleep(POLL_INTERVAL_MS);
                         final int attempt = i + 1;
-                        handler.post(() -> tvStatus.setText("正在启动 qBittorrent... (" + attempt + ")"));
+                        handler.post(() -> tvStatus.setText("正在等待 WebUI 就绪... (" + attempt + ")"));
                     } catch (InterruptedException ignored) {
                         break;
                     }

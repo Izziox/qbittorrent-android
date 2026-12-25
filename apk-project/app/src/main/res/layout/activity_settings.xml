@@ -274,7 +274,7 @@
                 android:id="@+id/tvProjectUrl"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="https://github.com/Yizhou147/qbittorrent-android"
+                android:text="https://github.com/Izziox/qbittorrent-android"
                 android:textSize="13sp"
                 android:textColor="#1D7DD4"
                 android:autoLink="web"

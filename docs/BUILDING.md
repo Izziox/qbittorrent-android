@@ -60,7 +60,7 @@ release 包使用固定密钥签名；否则每次 CI 构建的 debug key 都不
 
 ```bash
 # 下载源码 + 应用移植补丁（同时会下载 OpenSSL/Boost）
-./scripts/prepare-sources.sh 5.3.1        # 或 4.3.9 / 4.6.7 / 5.2.3 / 5.2.4 / 5.3.0
+./scripts/prepare-sources.sh 5.3.2        # 或 4.3.9 / 4.6.7 / 5.2.3 / 5.2.4 / 5.3.0 / 5.3.1
 ```
 
 SDK/NDK 的三个 zip（platform-34 / build-tools 34 / NDK r27b）如未提前放入 `docker-sources/`，
@@ -69,7 +69,7 @@ SDK/NDK 的三个 zip（platform-34 / build-tools 34 / NDK r27b）如未提前�
 ### 编译原生库
 
 ```bash
-# qb 5.2.3 / 5.2.4 / 5.3.0 / 5.3.1 (Qt6)
+# qb 5.2.3 / 5.2.4 / 5.3.0 / 5.3.1 / 5.3.2 (Qt6)
 docker build -t qbittorrent-android \
   --build-arg QT_KIND=qt6 --build-arg QT_VERSION=6.6.3 \
   --build-arg CXX_STANDARD=20 --build-arg EXTRA_CMAKE_FLAGS=-DSTACKTRACE=OFF .

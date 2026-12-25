@@ -1,8 +1,8 @@
 # 常见问题
 
-## 首次启动要等多久？
+## 首次启动为什么需要等待？
 
-首次启动需要初始化配置文件与 WebUI，约 10–30 秒；之后启动更快。界面会显示加载进度。
+首次启动会初始化配置文件并启动 WebUI，通常需要 10–30 秒，这是正常的首次初始化流程。之后再次启动会更快，界面会显示加载进度。
 
 ## 对设备有什么要求？
 
@@ -32,11 +32,12 @@
 | qb 5.2.3 | `com.qbittorrent.android.qb523` | qBittorrent 5.2.3 |
 | qb 5.2.4 | `com.qbittorrent.android.qb524` | qBittorrent 5.2.4 |
 | qb 5.3.0 | `com.qbittorrent.android.qb530` | qBittorrent 5.3.0 |
-| qb 5.3.1（最新） | `com.qbittorrent.android` | qBittorrent |
+| qb 5.3.1 | `com.qbittorrent.android` | qBittorrent |
+| qb 5.3.2（当前构建） | `com.qbittorrent.android` | qBittorrent |
 
 - 约定：最新的 qb 变体使用基础包名 `com.qbittorrent.android`，后续新增的最新版本沿用；
   4.3.9 / 4.6.7 与此前的 5.x 变体保留带后缀的包名。
-- 5.3.1 使用基础包名，与 v1.2.0 之前的旧版同包名；如果设备上还留着旧版，需要先卸载旧版再安装
+- 5.3.2 使用基础包名，与 v1.2.0 之前的旧版同包名；如果设备上还留着旧版，需要先卸载旧版再安装
   （旧版不是固定密钥签名，无法直接覆盖）。
 - 从 v1.2.0 起 release 包使用固定密钥签名，同一包名下的新版本可直接覆盖安装。
 - 各变体 WebUI 默认端口都是 8080，同时运行请改成不同端口；默认下载目录也建议分别设置
