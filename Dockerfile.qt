@@ -15,6 +15,8 @@ ENV ANDROID_NDK=${ANDROID_HOME}/ndk/27.0.12077973
 ENV PREFIX=/opt/qbt-output
 ENV TOOLCHAIN=${ANDROID_NDK}/toolchains/llvm/prebuilt/linux-x86_64
 ENV ANDROID_API=${ANDROID_API}
+ENV CC=${TOOLCHAIN}/bin/aarch64-linux-android${ANDROID_API}-clang
+ENV CXX=${TOOLCHAIN}/bin/aarch64-linux-android${ANDROID_API}-clang++
 
 # apt 使用 Ubuntu 官方源：CI runner 直连很快，写死国内镜像反而会因 DNS 故障中断构建。
 
