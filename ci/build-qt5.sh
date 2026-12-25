@@ -120,6 +120,7 @@ mkdir -p /build/qt5-build && cd /build/qt5-build
     -platform linux-clang \
     -xplatform android-clang \
     -android-ndk ${ANDROID_NDK} \
+    -android-ndk-platform android-${ANDROID_API} \
     -android-sdk /opt/android-sdk \
     -android-arch arm64-v8a \
     -no-gui -no-widgets -no-dbus -no-accessibility \
