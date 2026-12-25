@@ -11,6 +11,8 @@ export ANDROID_NDK=/opt/android-sdk/ndk/27.0.12077973
 export QT_INSTALL=/opt/qt5-custom
 export PREFIX=/opt/qbt-output
 export TOOLCHAIN=${ANDROID_NDK}/toolchains/llvm/prebuilt/linux-x86_64
+export CC=${TOOLCHAIN}/bin/aarch64-linux-android${ANDROID_API}-clang
+export CXX=${TOOLCHAIN}/bin/aarch64-linux-android${ANDROID_API}-clang++
 # QtNetwork 的 jar 步骤用 javac -source 7, JDK 17 不支持
 export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 export PATH=${JAVA_HOME}/bin:${TOOLCHAIN}/bin:${PATH}
