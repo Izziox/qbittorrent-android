@@ -64,6 +64,10 @@ android {
             dimension 'qb'
             // 最新 qb 变体使用基础包名 com.qbittorrent.android + 通用应用名 qBittorrent
         }
+        v532 {
+            dimension 'qb'
+            // 5.3.2 继续使用基础包名，作为最新 qBittorrent 变体覆盖 5.3.1
+        }
     }
 
     signingConfigs {
