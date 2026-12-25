@@ -149,12 +149,12 @@ def check_library(path, min_sdk):
     if is_qbt:
         for sym in REQUIRED_UNWINDER_SYMBOLS:
             entry = info["symbols"].get(sym)
-            # 闈欐€侀摼鍏ュ悗绗﹀彿鍙兘鏄?hidden-defined锛堣 strip 鍚庣洿鎺ヤ粠 .dynsym 娑堝け锛夛紝
-            # 鎵€浠ャ€屼笉瀛樺湪銆嶆槸姝ｅ父缁撴灉锛涘彧鏈夊己鏈畾涔夋墠鏄棶棰樸€?            if entry is not None and not entry["defined"] and entry["binding"] != 2:
+            # Static linking may make these symbols hidden-defined or remove them from .dynsym.
+            # Missing entries are expected. A strong undefined symbol is an error.
+            if entry is not None and not entry["defined"] and entry["binding"] != 2:
                 errors.append(
-                    "%s 浠嶆槸 GLOBAL 鏈畾涔? 闇€瑕?LEGACY_UNWIND=1 闈欐€侀摼鎺?libunwind.a" % sym
+                    "%s remains GLOBAL undefined: LEGACY_UNWIND=1 must link libunwind.a" % sym
                 )
-
     return errors, warnings
 
 
