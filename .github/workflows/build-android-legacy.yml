@@ -199,6 +199,7 @@ jobs:
         run: |
 
           python3 ci/check-native-compat.py \
+            apk-project/app/src/main/jniLibs/arm64-v8a \
             "$LEGACY_MIN_SDK"
 
       - name: Set up JDK 17
