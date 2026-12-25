@@ -13,6 +13,9 @@ export PREFIX=/opt/qbt-output
 export TOOLCHAIN=${ANDROID_NDK}/toolchains/llvm/prebuilt/linux-x86_64
 export CC=${TOOLCHAIN}/bin/aarch64-linux-android${ANDROID_API}-clang
 export CXX=${TOOLCHAIN}/bin/aarch64-linux-android${ANDROID_API}-clang++
+export CFLAGS="--target=aarch64-linux-android${ANDROID_API} -D__ANDROID_API__=${ANDROID_API}"
+export CXXFLAGS="--target=aarch64-linux-android${ANDROID_API} -D__ANDROID_API__=${ANDROID_API}"
+export LDFLAGS="--target=aarch64-linux-android${ANDROID_API}"
 # QtNetwork 的 jar 步骤用 javac -source 7, JDK 17 不支持
 export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 export PATH=${JAVA_HOME}/bin:${TOOLCHAIN}/bin:${PATH}
