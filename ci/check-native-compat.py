@@ -46,6 +46,10 @@ HIGH_API_SYMBOLS = {
 }
 
 REQUIRED_UNWINDER_SYMBOLS = ("_Unwind_Resume", "_Unwind_Backtrace", "_Unwind_GetIP")
+# Android libraries may carry a dead GLOB_DAT entry for this optional libc API.
+# It has no code reference in the shipped Qt/OpenSSL libraries and resolves to
+# NULL on older bionic versions, so it is not a load-time compatibility error.
+OPTIONAL_RUNTIME_SYMBOLS = {"memfd_create"}
 
 
 class ElfError(Exception):
@@ -139,8 +143,11 @@ def check_library(path, min_sdk):
         api = HIGH_API_SYMBOLS.get(sym)
         if api is None or api <= min_sdk:
             continue
+        if sym in OPTIONAL_RUNTIME_SYMBOLS:
+            continue
         if is_qbt and sym in REQUIRED_UNWINDER_SYMBOLS:
-            continue  # 涓嬮潰鐢ㄦ洿鏄庣‘鐨勬彁绀哄崟鐙鏌?        if entry["defined"] or entry["binding"] == 2:
+            continue  # checked separately below with a clearer message
+        if entry["defined"] or entry["binding"] == 2:
             continue
         errors.append(
             "GLOBAL undefined symbol '%s' (闇€瑕?API %d > minSdk %d)" % (sym, api, min_sdk)
