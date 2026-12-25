@@ -29,7 +29,7 @@ ARG LEGACY_UNWIND=0
 # legacy 传 28: libc++ 的 _LIBCPP_HAS_COND_CLOCKWAIT 在 Android 上要求 API >= 30,
 # 目标 35 时 libtorrent 会引用 API 30 的 pthread_cond_clockwait, 在 Android 10
 # 及以下 dlopen 直接失败; 降到 28 后走 pthread_cond_timedwait 回退。
-ARG LT_ANDROID_API=35
+ARG ANDROID_API=35
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV ANDROID_HOME=/opt/android-sdk
@@ -38,9 +38,9 @@ ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 ENV PREFIX=/opt/qbt-output
 ENV TOOLCHAIN=${ANDROID_NDK}/toolchains/llvm/prebuilt/linux-x86_64
 
-# OpenSSL/Boost are compiled against android-24. libtorrent and qBittorrent are
-# compiled against android-35 below: NDK r27 gives only 8-byte TLS alignment at
-# API 24, while Android 16's linker requires >= 64 bytes.
+# OpenSSL and Boost are compiled against android-24. libtorrent and qBittorrent use
+# ANDROID_API. NDK r27 gives only 8-byte TLS alignment at API 24, while Android 16's
+# linker requires >= 64 bytes.
 ENV CC=${TOOLCHAIN}/bin/aarch64-linux-android24-clang
 ENV CXX=${TOOLCHAIN}/bin/aarch64-linux-android24-clang++
 ENV AR=${TOOLCHAIN}/bin/llvm-ar
@@ -102,7 +102,7 @@ RUN tar xzf /tmp/openssl-3.3.2.tar.gz && \
     export PATH=${TOOLCHAIN}/bin:${PATH} && \
     # shared: Qt 需要链接 libssl.so/libcrypto.so (qb 4.x 的 WebUI SSL 字段
     # 无条件使用 QSslKey); 同时生成静态 .a 供 libtorrent 链接
-    ./Configure android-arm64 -D__ANDROID_API__=35 \
+    ./Configure android-arm64 -D__ANDROID_API__=${ANDROID_API} \
         --prefix=${PREFIX} --openssldir=${PREFIX}/ssl \
         shared no-tests no-ui-console -fPIC && \
     make -j$(nproc) build_libs && make install_sw
@@ -159,8 +159,8 @@ RUN python3 /tmp/patch-libtorrent.py /build/libtorrent-src && \
     grep -q 'qbittorrent-android: explicit CA loading' /build/libtorrent-src/src/session_impl.cpp \
       && echo 'OK: libtorrent CA 补丁已应用' || echo 'WARN: 该 libtorrent 版本未应用 CA 补丁'
 
-# ===== 编译 libtorrent (target API 由 LT_ANDROID_API 决定, 见文件头说明) =====
-RUN export API=${LT_ANDROID_API} && \
+# ===== 编译 libtorrent (target API 由 ANDROID_API 决定, 见文件头说明) =====
+RUN export API=${ANDROID_API} && \
     export CC=${TOOLCHAIN}/bin/aarch64-linux-android${API}-clang && \
     export CXX=${TOOLCHAIN}/bin/aarch64-linux-android${API}-clang++ && \
     cd /build/libtorrent-src && mkdir build && cd build && \
@@ -221,8 +221,8 @@ RUN SRC=/build/qbittorrent-src && \
     ls ${BUILD}/src/lang/*.qm | wc -l && echo " app .qm files" && \
     ls ${BUILD}/src/webui/www/translations/*.qm | wc -l && echo " webui .qm files"
 
-# ===== 编译 qBittorrent (API 35 target, 共享库 libqbt.so + JNI 桥接) =====
-RUN export API=35 && \
+# ===== 编译 qBittorrent (target API 由 ANDROID_API 决定, 共享库 libqbt.so + JNI 桥接) =====
+RUN export API=${ANDROID_API} && \
     export CC=${TOOLCHAIN}/bin/aarch64-linux-android${API}-clang && \
     export CXX=${TOOLCHAIN}/bin/aarch64-linux-android${API}-clang++ && \
     UNWIND_LDFLAGS="" && \
