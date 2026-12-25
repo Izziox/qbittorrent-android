@@ -22,7 +22,8 @@ on:
       - 'v*'
 
 concurrency:
-  group: build-${{ github.ref }}
+  # 手动同时构建多个 qBittorrent 版本时，各版本独立排队，避免后提交的 run 被取消
+  group: build-${{ github.ref }}-${{ inputs.qb_version || 'all' }}
   cancel-in-progress: false
 
 jobs:
