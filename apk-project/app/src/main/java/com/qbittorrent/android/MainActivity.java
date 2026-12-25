@@ -211,7 +211,7 @@ public class MainActivity extends AppCompatActivity {
     private void startPortPolling() {
         if (polling) return;
         polling = true;
-        showLoading("正在初始化配置与 WebUI，首次启动通常需要 10–30 秒...");
+        showLoading("正在初始化配置与 WebUI...");
 
         new Thread(() -> {
             SharedPreferences prefs = getSharedPreferences("qbt_prefs", MODE_PRIVATE);

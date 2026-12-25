@@ -265,7 +265,7 @@ jobs:
           adb shell appops set ${{ matrix.pkg }} MANAGE_EXTERNAL_STORAGE allow || true
           adb forward tcp:18080 tcp:8080
           adb shell am start -W -n ${{ matrix.pkg }}/com.qbittorrent.android.MainActivity
-          # 首次启动会初始化配置文件和 WebUI，真机通常需要 10-30 秒；模拟器轮询最多 120 秒
+          # 启动后自动初始化配置文件和 WebUI，轮询等待 WebUI 就绪
           sleep 15
 
       - name: Poll WebUI and verify qBittorrent version

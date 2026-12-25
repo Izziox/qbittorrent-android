@@ -31,7 +31,7 @@
             android:id="@+id/tvStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="正在初始化配置与 WebUI，首次启动通常需要 10–30 秒..."
+            android:text="正在初始化配置与 WebUI..."
             android:textSize="16sp"
             android:textColor="#666666" />
 
