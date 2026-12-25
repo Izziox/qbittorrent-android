@@ -148,7 +148,7 @@ jobs:
             --build-arg EXTRA_CMAKE_FLAGS="${{ steps.params.outputs.extra_flags }}" \
             --build-arg EXTRA_LT_CXXFLAGS="${{ steps.params.outputs.extra_lt_flags }}" \
             --build-arg LEGACY_UNWIND=1 \
-            --build-arg LT_ANDROID_API=28 \
+            --build-arg ANDROID_API=28 \
             .
 
       - name: Extract build artifacts
