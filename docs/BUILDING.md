@@ -2,13 +2,14 @@
 
 ## 支持的版本
 
-| qBittorrent | 构建类型 | libtorrent | Qt | C++ 标准 | Gradle flavor |
+| qBittorrent | Android 原生库目标 API | libtorrent | Qt | C++ 标准 | Gradle flavor |
 |---|---|---|---|---|---|
-| 4.3.9 | legacy | 1.2.20 | 5.15.2 | 17 | `v439` |
-| 4.6.7 | legacy | 2.0.10 | 5.15.2 | 17 | `v467` |
-| 5.3.2 | 普通版 | 2.0.14 | 6.6.3 | 20 | `v532` |
+| 4.3.9 | 28 | 1.2.20 | 5.15.2 | 17 | `v439` |
+| 4.6.7 | 28 | 2.0.10 | 5.15.2 | 17 | `v467` |
+| 5.3.2 | 35 | 2.0.14 | 6.6.3 | 20 | `v532` |
 
-CI 产物命名为普通版 `qbittorrent-android-qb<版本>-<ref>.apk`，legacy 版文件名带有 `-legacy`。
+CI 产物统一命名为 `qbittorrent-android-qb<版本>-<ref>.apk`。
+4.3.9 / 4.6.7 默认包含 Android 9 兼容性支持，APK 的 minSdk 为 28，无需额外 Gradle 参数。
 
 ## 方式一：GitHub Actions（推荐）
 
@@ -64,15 +65,15 @@ SDK/NDK 的三个 zip（platform-34 / build-tools 34 / NDK r27b）如未提前�
 ### 编译原生库
 
 ```bash
-# qb 5.3.2 (Qt6，普通版)
+# qb 5.3.2 (Qt6)
 docker build -t qbittorrent-android \
   --build-arg QT_KIND=qt6 --build-arg QT_VERSION=6.6.3 \
   --build-arg CXX_STANDARD=20 --build-arg EXTRA_CMAKE_FLAGS=-DSTACKTRACE=OFF .
 
-# qb 4.3.9 / 4.6.7 (Qt5，legacy)
+# qb 4.3.9 / 4.6.7 (Qt5，Android 9+)
 docker build -t qbittorrent-android \
   --build-arg QT_KIND=qt5 --build-arg QT_VERSION=5.15.2 \
-  --build-arg CXX_STANDARD=17 --build-arg LEGACY_UNWIND=1 --build-arg ANDROID_API=28 .
+  --build-arg CXX_STANDARD=17 --build-arg STATIC_UNWIND=1 --build-arg ANDROID_API=28 .
 ```
 
 ### 提取产物
@@ -91,8 +92,8 @@ cp build-output/libqbt_arm64-v8a.so apk-project/app/src/main/jniLibs/arm64-v8a/l
 cp build-output/*.so apk-project/app/src/main/jniLibs/arm64-v8a/
 
 cd apk-project
-./gradlew assembleV532Release    # 普通版
-./gradlew assembleV439Release -PlegacyBuild    # 或 assembleV467Release -PlegacyBuild
+./gradlew assembleV532Release
+./gradlew assembleV439Release    # 或 assembleV467Release
 ```
 
 产物位于 `apk-project/app/build/outputs/apk/<flavor>/release/app-<flavor>-release.apk`。
@@ -119,7 +120,7 @@ qbittorrent-android/
 ├── scripts/prepare-sources.sh    # 本地构建: 下载源码并打补丁
 ├── apk-project/                  # Android 项目（Java + Gradle + assets + jniLibs）
 └── .github/workflows/
-    ├── build-android.yml         # 主构建: 矩阵构建六版本 APK
+    ├── build-android.yml         # 主构建: 矩阵构建三个版本 APK
     ├── build-qt.yml              # Qt 运行时库（产物提交进 third-party/）
     ├── build-apk-prebuilt.yml    # 零编译出包（历史遗留，不用于发布）
     └── test.yml                  # patch-check / unit-tests / emulator-smoke

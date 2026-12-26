@@ -32,16 +32,16 @@
 
 ## 下载
 
-当前构建工作流使用 qBittorrent 5.3.2 作为普通版，并为 Android 9 设备提供 4.3.9 与 4.6.7 的 legacy 兼容版：
+当前应用版本为 **1.3.0**，提供以下三个 qBittorrent 版本。4.3.9 与 4.6.7 默认包含 Android 9 兼容性支持：
 
 | 版本 | 包名 | 应用名 | 说明 |
 |---|---|---|---|
-| **5.3.2** | `com.qbittorrent.android` | qBittorrent | 普通版，推荐 |
-| 4.6.7 | `com.qbittorrent.android.qb467` | qBittorrent 4.6.7 | legacy，Android 9+ |
-| 4.3.9 | `com.qbittorrent.android.qb439` | qBittorrent 4.3.9 | legacy，Android 9+ |
+| **5.3.2** | `com.qbittorrent.android` | qBittorrent | 推荐，实测 Android 11+ |
+| 4.6.7 | `com.qbittorrent.android.qb467` | qBittorrent 4.6.7 | Android 9+ |
+| 4.3.9 | `com.qbittorrent.android.qb439` | qBittorrent 4.3.9 | Android 9+ |
 
-- 文件命名：普通版为 `qbittorrent-android-qb<版本>-v<tag>.apk`，legacy 版带有 `-legacy`
-- 仅支持 **arm64-v8a**；安装下限 Android 7.0，实测 Android 11 及以上
+- 文件命名统一为 `qbittorrent-android-qb<版本>-v<应用版本>.apk`，例如 `qbittorrent-android-qb4.6.7-v1.3.0.apk`
+- 仅支持 **arm64-v8a**；4.3.9 / 4.6.7 安装下限 Android 9，5.3.2 安装下限 Android 7.0、实测 Android 11 及以上
 - 历史版本仍可从旧 release 获取，包名见 [FAQ](docs/FAQ.md)
 - 构建矩阵支持的完整版本见 [构建指南](docs/BUILDING.md)
 

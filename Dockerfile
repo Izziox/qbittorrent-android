@@ -9,6 +9,7 @@
 #
 # Build-args select the variant, e.g.:
 #   qb 4.6.7: --build-arg QT_KIND=qt5 --build-arg QT_VERSION=5.15.2 --build-arg CXX_STANDARD=17
+#             --build-arg STATIC_UNWIND=1 --build-arg ANDROID_API=28
 #   qb 5.2.3: --build-arg QT_KIND=qt6 --build-arg QT_VERSION=6.6.3 --build-arg CXX_STANDARD=20
 #             --build-arg EXTRA_CMAKE_FLAGS=-DSTACKTRACE=OFF
 FROM ubuntu:22.04
@@ -20,13 +21,13 @@ ARG BOOST_TARBALL=boost_1_86_0.tar.gz
 ARG EXTRA_CMAKE_FLAGS=""
 # libtorrent 编译追加的 C++ flags (如降级 narrowing 错误为警告)
 ARG EXTRA_LT_CXXFLAGS=""
-# legacy 构建: 把 NDK 的静态 libunwind.a 整个链进 libqbt.so。
+# Android 9 兼容构建把 NDK 的静态 libunwind.a 整个链进 libqbt.so。
 # 说明: 目标 API 35 时链接器会用 libc.so 里的 _Unwind_* 桩 (这些符号 API 30 才导出),
 # 导致 libqbt 在 Android 10 及以下 dlopen 失败。静态链入后符号变成库内定义,
-# 而 ANDROID_PLATFORM 仍是 35, 16KB 页/TLS 对齐不受影响。默认 0 = 现有构建行为不变。
-ARG LEGACY_UNWIND=0
-# legacy 构建: libtorrent 的编译目标 API。默认 35 与现有构建一致。
-# legacy 传 28: libc++ 的 _LIBCPP_HAS_COND_CLOCKWAIT 在 Android 上要求 API >= 30,
+# 4.3.9 / 4.6.7 使用 1，并保留 16KB 页对齐。5.x 默认使用 0。
+ARG STATIC_UNWIND=0
+# qBittorrent / libtorrent 的编译目标 API。5.x 默认 35。
+# 4.3.9 / 4.6.7 传 28: libc++ 的 _LIBCPP_HAS_COND_CLOCKWAIT 在 Android 上要求 API >= 30,
 # 目标 35 时 libtorrent 会引用 API 30 的 pthread_cond_clockwait, 在 Android 10
 # 及以下 dlopen 直接失败; 降到 28 后走 pthread_cond_timedwait 回退。
 ARG ANDROID_API=35
@@ -226,9 +227,9 @@ RUN export API=${ANDROID_API} && \
     export CC=${TOOLCHAIN}/bin/aarch64-linux-android${API}-clang && \
     export CXX=${TOOLCHAIN}/bin/aarch64-linux-android${API}-clang++ && \
     UNWIND_LDFLAGS="" && \
-    if [ "$LEGACY_UNWIND" = "1" ]; then \
+    if [ "$STATIC_UNWIND" = "1" ]; then \
         UNWIND_LDFLAGS="-Wl,--whole-archive ${TOOLCHAIN}/lib/clang/18/lib/linux/aarch64/libunwind.a -Wl,--no-whole-archive -Wl,--exclude-libs,libunwind.a -Wl,-z,max-page-size=16384"; \
-        echo "legacy: 静态链接 libunwind.a ($UNWIND_LDFLAGS)"; \
+        echo "静态链接 libunwind.a ($UNWIND_LDFLAGS)"; \
     fi && \
     QT_CMAKE_DIR=$(cat /tmp/qt_cmake_dir) && \
     QT_ROOT=$(dirname $(dirname $(dirname ${QT_CMAKE_DIR}))) && \

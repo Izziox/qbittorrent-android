@@ -10,7 +10,7 @@ the library's responsibility.
 
 libqbt.so must not leave the C++ unwinder as a strong undefined reference: the
 libqbt code uses _Unwind_* via exception cleanup and boost::stacktrace, and
-bionic only exports those from API 30. The legacy build links the NDK's static
+bionic only exports those from API 30. The Android 9 build links the NDK's static
 libunwind.a, so these symbols end up either defined (possibly hidden by
 --exclude-libs, in which case they are absent from .dynsym) or absent entirely.
 """
@@ -160,7 +160,7 @@ def check_library(path, min_sdk):
             # Missing entries are expected. A strong undefined symbol is an error.
             if entry is not None and not entry["defined"] and entry["binding"] != 2:
                 errors.append(
-                    "%s remains GLOBAL undefined: LEGACY_UNWIND=1 must link libunwind.a" % sym
+                    "%s remains GLOBAL undefined: STATIC_UNWIND=1 must link libunwind.a" % sym
                 )
     return errors, warnings
 

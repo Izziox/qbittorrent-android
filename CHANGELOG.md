@@ -2,7 +2,12 @@
 
 版本号与应用内「设置 → 关于」显示的一致。发布资产见 [Releases](https://github.com/Izziox/qbittorrent-android/releases)。
 
-## main（未发布）
+## v1.3.0（待发布）
+
+- 应用版本号升至 `1.3.0`（versionCode 6），三个当前变体使用统一版本号
+- 4.3.9 / 4.6.7 默认包含 Android 9 兼容性支持，保留 API 28 与静态 libunwind 配置，统一应用版本与 APK 文件命名
+- 重做原生欢迎页与设置页，支持浅色和深色外观，完善旧 WebView 兼容性提示
+- 首页更新欢迎页与 VueTorrent 下载列表截图
 
 - 新增 qBittorrent **5.3.2** 支持（libtorrent 2.0.14 / Qt 6.6.3 / C++20）
 - 三个当前版本 4.3.9 / 4.6.7 / 5.3.2 使用官方 VueTorrent 2.40.0，并默认简体中文
