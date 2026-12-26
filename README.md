@@ -20,6 +20,11 @@
     <img src="https://img.shields.io/github/license/Izziox/qbittorrent-android?label=license" alt="License"></a>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/welcome.png" width="320" alt="qBittorrent Android 欢迎与配置页面">
+  <img src="docs/screenshots/vuetorrent.png" width="320" alt="VueTorrent 下载任务列表">
+</p>
+
 ## 简介
 
 将 [qBittorrent](https://github.com/qbittorrent/qBittorrent) 移植到 Android 设备，本地运行，通过内置 WebUI 管理下载。内置官方 [VueTorrent](https://github.com/WDaan/VueTorrent)
