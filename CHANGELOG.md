@@ -2,7 +2,7 @@
 
 版本号与应用内「设置 → 关于」显示的一致。发布资产见 [Releases](https://github.com/Izziox/qbittorrent-android/releases)。
 
-## v1.3.0（待发布）
+## v1.3.0 (2026-12-26)
 
 - 应用版本号升至 `1.3.0`（versionCode 6），三个当前变体使用统一版本号
 - 4.3.9 / 4.6.7 默认包含 Android 9 兼容性支持，保留 API 28 与静态 libunwind 配置，统一应用版本与 APK 文件命名
