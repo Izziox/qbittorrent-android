@@ -6,6 +6,6 @@
 现在的构建方式：
 
 - CI：`build-android.yml`（主构建）/ `build-qt.yml`（Qt 运行时库）/ `build-apk-prebuilt.yml`（零编译出包）
-- 本地：`scripts/prepare-sources.sh` 准备源码 → `docker build -f Dockerfile ...`
+- 本地：`scripts/prepare-sources.sh` 准备源码 → `docker build -f ci/docker/Dockerfile ...`
 
 保留它们只为查阅历史（如当初怎么定位 JNI_OnLoad / OpenSSL 链接问题）。

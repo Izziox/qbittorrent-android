@@ -61,18 +61,20 @@ release 包使用固定密钥签名；否则每次 CI 构建的 debug key 都不
 ```
 
 SDK/NDK 的三个 zip（platform-34 / build-tools 34 / NDK r27b）如未提前放入 `docker-sources/`，
-请从 `dl.google.com/android/repository/` 手动下载，文件名见 `Dockerfile` 头部注释。
+请从 `dl.google.com/android/repository/` 手动下载，文件名见 `ci/docker/Dockerfile` 头部注释。
+
+Docker 构建命令均从仓库根目录执行，构建上下文保持为 `.`。
 
 ### 编译原生库
 
 ```bash
 # qb 5.3.2 (Qt6)
-docker build -t qbittorrent-android \
+docker build -f ci/docker/Dockerfile -t qbittorrent-android \
   --build-arg QT_KIND=qt6 --build-arg QT_VERSION=6.6.3 \
   --build-arg CXX_STANDARD=20 --build-arg EXTRA_CMAKE_FLAGS=-DSTACKTRACE=OFF .
 
 # qb 4.3.9 / 4.6.7 (Qt5，Android 9+)
-docker build -t qbittorrent-android \
+docker build -f ci/docker/Dockerfile -t qbittorrent-android \
   --build-arg QT_KIND=qt5 --build-arg QT_VERSION=5.15.2 \
   --build-arg CXX_STANDARD=17 --build-arg STATIC_UNWIND=1 --build-arg ANDROID_API=28 .
 ```
@@ -103,9 +105,10 @@ cd apk-project
 
 ```
 qbittorrent-android/
-├── Dockerfile                    # 主构建环境: 编 libtorrent/libqbt（QT_KIND/QT_VERSION/CXX_STANDARD 参数化）
-├── Dockerfile.qt                 # Qt 运行时库构建环境（build-qt.yml 使用）
 ├── ci/
+│   ├── docker/
+│   │   ├── Dockerfile             # libtorrent/libqbt 主构建环境
+│   │   └── Dockerfile.qt          # Qt 运行时库构建环境
 │   ├── apply-patches.sh          # 给 vanilla qBittorrent 源码应用移植补丁
 │   ├── build-qt5.sh              # 源码编译 qtbase 5.15.2 + JNI 补丁
 │   ├── build-qt6.sh              # 源码编译 qtbase 6.6.3 + JNI 补丁
@@ -118,6 +121,9 @@ qbittorrent-android/
 ├── third-party/                  # Qt 运行时库产物（build-qt.yml 生成，入库复用）
 │   ├── qt5/arm64-v8a/
 │   └── qt6/arm64-v8a/
+├── docs/
+│   ├── images/logo.png           # README 项目标志
+│   └── screenshots/              # README 应用截图
 ├── scripts/prepare-sources.sh    # 本地构建: 下载源码并打补丁
 ├── apk-project/                  # Android 项目（Java + Gradle + assets + jniLibs）
 └── .github/workflows/

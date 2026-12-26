@@ -5,7 +5,7 @@
 #   版本示例: 4.3.9 | 4.6.7 | 5.2.3 | 5.2.4 | 5.3.0 | 5.3.1 | 5.3.2
 #
 # 之后执行:
-#   docker build -t qbittorrent-android \
+#   docker build -f ci/docker/Dockerfile -t qbittorrent-android \
 #     --build-arg QT_KIND=qt5 --build-arg QT_VERSION=5.15.2 --build-arg CXX_STANDARD=17 .
 set -euo pipefail
 
@@ -45,7 +45,7 @@ mkdir -p docker-sources/qbittorrent
 tar xzf docker-sources/qbittorrent.tar.gz -C docker-sources/qbittorrent --strip-components=1
 bash ci/apply-patches.sh "$QBT_VER" docker-sources/qbittorrent
 
-# SDK/NDK zip 由 Dockerfile COPY，如缺失会报错；可从 dl.google.com 手动下载:
+# SDK/NDK zip 由 ci/docker/Dockerfile COPY，如缺失会报错；可从 dl.google.com 手动下载:
 #   platform-34-ext7_r02.zip  build-tools_r34-linux.zip  android-ndk-r27b-linux.zip
 for f in platform-34-ext7_r02.zip build-tools_r34-linux.zip android-ndk-r27b-linux.zip; do
     if [ ! -f "docker-sources/$f" ]; then
@@ -56,12 +56,12 @@ done
 echo "=== 源码准备完成, 构建命令示例 ==="
 case "$QBT_VER" in
     5.2.3|5.2.4|5.3.0|5.3.1|5.3.2)
-        echo "docker build -t qbittorrent-android \\"
+        echo "docker build -f ci/docker/Dockerfile -t qbittorrent-android \\"
         echo "  --build-arg QT_KIND=qt6 --build-arg QT_VERSION=6.6.3 \\"
         echo "  --build-arg CXX_STANDARD=20 --build-arg EXTRA_CMAKE_FLAGS=-DSTACKTRACE=OFF ."
         ;;
     *)
-        echo "docker build -t qbittorrent-android \\"
+        echo "docker build -f ci/docker/Dockerfile -t qbittorrent-android \\"
         echo "  --build-arg QT_KIND=qt5 --build-arg QT_VERSION=5.15.2 \\"
         echo "  --build-arg CXX_STANDARD=17 ."
         ;;

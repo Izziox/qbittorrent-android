@@ -4,7 +4,7 @@
 # The vanilla release tarball builds an executable (qbittorrent-nox); this
 # project needs a shared library (libqbt.so) loaded in-process through JNI.
 # The patches also make the optional Qt LinguistTools a soft dependency so the
-# translations can be pre-compiled by the Dockerfile (host lrelease).
+# translations can be pre-compiled by ci/docker/Dockerfile (host lrelease).
 #
 # Usage: apply-patches.sh <qb-version> <qbittorrent-source-dir>
 set -euo pipefail

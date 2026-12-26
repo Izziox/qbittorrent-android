@@ -1,7 +1,7 @@
 #!/bin/bash
 # 从源码编译 qtbase 6.6.3 for Android arm64 (与 qt5 相同思路的 JNI 补丁)
 #
-# qt6 需要: 宿主 Qt6 (QT_HOST_PATH, 由 Dockerfile 用 aqt 装好) + NDK r27。
+# qt6 需要: 宿主 Qt6 (QT_HOST_PATH, 由 ci/docker/Dockerfile.qt 用 aqt 装好) + NDK r27。
 #
 # 补丁集 (为什么需要, 见 README "Qt6 JNI 崩溃" 记录):
 # 1. JNI_OnLoad 最小化 (仅设置 JavaVM) + 缓存 app 的 ClassLoader 到 g_jClassLoader。

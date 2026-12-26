@@ -74,7 +74,7 @@ jobs:
 
       - name: Build Qt
         run: |
-          docker build -f Dockerfile.qt -t qt-runtime:${{ matrix.kind }} \
+          docker build -f ci/docker/Dockerfile.qt -t qt-runtime:${{ matrix.kind }} \
             --build-arg QT_KIND=${{ matrix.kind }} \
             --build-arg QT_VERSION=${{ steps.params.outputs.qt_version }} \
             .

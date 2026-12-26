@@ -8,11 +8,11 @@
 1. **Qt 运行时库**（源码重编，产物入库复用）
    - 4.3.9 / 4.6.7 使用 Qt 5.15.2；5.2.3 / 5.2.4 / 5.3.0 / 5.3.1 / 5.3.2 使用 Qt 6.6.3
      （qb 5.x 要求 Qt ≥ 6.6，交叉编译需 `QT_HOST_PATH`）
-   - 运行库由 `build-qt.yml` + `Dockerfile.qt` 从源码编译 qtbase（只编 Core/Network/Sql/Xml
+   - 运行库由 `build-qt.yml` + `ci/docker/Dockerfile.qt` 从源码编译 qtbase（只编 Core/Network/Sql/Xml
      + tls/sqldrivers 插件），产物提交在 `third-party/qt5|qt6/arm64-v8a/`，
      主构建直接拷进 jniLibs，**不再重编 Qt**
    - 必须源码重编的原因见下文「JNI_OnLoad 崩溃」：预编译 Qt 的 `JNI_OnLoad` 依赖 Activity 上下文
-   - 主构建的 `Dockerfile` 只用 aqtinstall 拉同版本 Qt 的**头文件 / CMake config / 宿主工具**
+   - 主构建的 `ci/docker/Dockerfile` 只用 aqtinstall 拉同版本 Qt 的**头文件 / CMake config / 宿主工具**
      （moc/rcc/uic）来编 libqbt，运行期用的是 `third-party/` 里那份
 
 2. **libtorrent**
@@ -47,7 +47,7 @@
 
 5.3.2 的 libtorrent 与 qBittorrent 使用 `ANDROID_PLATFORM=android-35` 编译。
 4.3.9 / 4.6.7 的当前构建使用 `ANDROID_API=28`，以兼容 Android 9，并通过 `STATIC_UNWIND=1` 静态链接 NDK libunwind，避免依赖旧系统未导出的 `_Unwind_*` 符号。
-这些变体还会在打包前运行 `ci/check-native-compat.py`，检查高版本 API 符号引用，并报告 ELF 页与 TLS 对齐问题。具体参数见构建工作流和 `Dockerfile`。
+这些变体还会在打包前运行 `ci/check-native-compat.py`，检查高版本 API 符号引用，并报告 ELF 页与 TLS 对齐问题。具体参数见构建工作流和 `ci/docker/Dockerfile`。
 
 ## 3. C++ 运行时不匹配
 

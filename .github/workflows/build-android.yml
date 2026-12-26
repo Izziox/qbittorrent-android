@@ -194,7 +194,7 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t qbittorrent-android:${{ matrix.version }} \
+          docker build -f ci/docker/Dockerfile -t qbittorrent-android:${{ matrix.version }} \
             --build-arg QT_KIND=${{ steps.params.outputs.qt_kind }} \
             --build-arg QT_VERSION=${{ steps.params.outputs.qt_version }} \
             --build-arg CXX_STANDARD=${{ steps.params.outputs.cxx_standard }} \
@@ -208,7 +208,7 @@ jobs:
         run: |
           mkdir -p build-output
           docker create --name qb-out-${{ matrix.version }} qbittorrent-android:${{ matrix.version }}
-          # /output/lib 是 Dockerfile 收集的最终产物 (libqbt/libtorrent/Qt 库/插件)
+          # /output/lib 是 ci/docker/Dockerfile 收集的最终产物 (libqbt/libtorrent/Qt 库/插件)
           docker cp qb-out-${{ matrix.version }}:/output/lib/. ./build-output/
           docker rm qb-out-${{ matrix.version }}
 
