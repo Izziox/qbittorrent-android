@@ -36,12 +36,12 @@
 
 | 版本 | 包名 | 应用名 | 说明 |
 |---|---|---|---|
-| **5.3.2** | `com.qbittorrent.android` | qBittorrent | 推荐，实测 Android 11+ |
+| **5.3.2** | `com.qbittorrent.android` | qBittorrent | 推荐，Android 11+ |
 | 4.6.7 | `com.qbittorrent.android.qb467` | qBittorrent 4.6.7 | Android 9+ |
 | 4.3.9 | `com.qbittorrent.android.qb439` | qBittorrent 4.3.9 | Android 9+ |
 
 - 文件命名统一为 `qbittorrent-android-qb<版本>-v<应用版本>.apk`，例如 `qbittorrent-android-qb4.6.7-v1.3.0.apk`
-- 仅支持 **arm64-v8a**；4.3.9 / 4.6.7 安装下限 Android 9，5.3.2 安装下限 Android 7.0、实测 Android 11 及以上
+- 仅支持 **arm64-v8a**，4.3.9 / 4.6.7 支持 Android 9+，5.3.2 支持 Android 11+
 - 历史版本仍可从旧 release 获取，包名见 [FAQ](docs/FAQ.md)
 - 构建矩阵支持的完整版本见 [构建指南](docs/BUILDING.md)
 
@@ -58,7 +58,7 @@
 
 ## 快速开始
 
-1. 安装 APK 并打开。应用会自动初始化配置文件并启动 WebUI，启动流程很快，无需额外等待
+1. 安装 APK 并打开，在欢迎页选择 WebUI、确认端口和下载目录，点击「开始使用」后初始化配置并启动 WebUI。以后打开会沿用已保存的设置
 2. 默认地址 `http://localhost:8080`，用户名 `admin`，密码 `adminadmin`
 3. 修改语言：WebUI → 设置 → WebUI → 语言
 

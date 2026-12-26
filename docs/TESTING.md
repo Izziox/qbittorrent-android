@@ -54,3 +54,12 @@ Windows 下运行需注意：
 - 临时文件放在 `SMOKE_TMP_DIR` 或系统临时目录，HTTP 服务按 PID 清理
 - 建议在 Git Bash 中运行，并用 `ANDROID_SERIAL` 指定设备
 - 默认 WebSeed 端口按脚本进程动态选择，也可以用 `WEBSEED_PORT` 指定
+
+Windows 原生 Python 不识别 Git Bash 的 `/tmp` 路径时，请把 `SMOKE_TMP_DIR` 设置为 Windows 绝对路径，例如 `C:/Users/<用户名>/AppData/Local/Temp/qbt-smoke`。
+如果设置了 `MSYS_NO_PATHCONV=1`，Windows 原生 curl 的 `/dev/null` 输出路径可能导致就绪探测失败。应核对 curl 退出码与 HTTP 服务日志，必要时在本地脚本副本中使用 `NUL`，并等待 HTTP 服务真正就绪后执行探测。
+
+## v1.3.0 发布前验证
+
+2026-12-26 在小米 14 上，对 4.3.9 / 4.6.7 / 5.3.2 三个最终 APK 逐一执行功能回归，均通过上述种子往返、离线下载与 SHA1 校验、VueTorrent 中文资源及非法输入测试。测试期间未发现进程重启或崩溃日志。
+
+本轮未重新覆盖 Android 9 实机、完整界面交互或 JVM 单元测试。此前本地 `QbtConfigTest` 存在初始化 `ClassNotFoundException`，本轮未处理该问题。功能回归结果不代表所有自动化测试均已通过。

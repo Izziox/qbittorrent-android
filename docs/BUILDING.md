@@ -8,8 +8,9 @@
 | 4.6.7 | 28 | 2.0.10 | 5.15.2 | 17 | `v467` |
 | 5.3.2 | 35 | 2.0.14 | 6.6.3 | 20 | `v532` |
 
-CI 产物统一命名为 `qbittorrent-android-qb<版本>-<ref>.apk`。
+手动构建产物命名为 `qbittorrent-android-qb<版本>-v<应用版本>.apk`，应用版本读取自 Gradle。tag 构建使用 tag 名作为文件名后缀。
 4.3.9 / 4.6.7 默认包含 Android 9 兼容性支持，APK 的 minSdk 为 28，无需额外 Gradle 参数。
+5.3.2 的用户支持范围为 Android 11+。其 APK 当前仍声明 minSdk 24，这只控制安装检查，运行兼容性还受原生库依赖限制。
 
 ## 方式一：GitHub Actions（推荐）
 
@@ -108,7 +109,7 @@ qbittorrent-android/
 │   ├── apply-patches.sh          # 给 vanilla qBittorrent 源码应用移植补丁
 │   ├── build-qt5.sh              # 源码编译 qtbase 5.15.2 + JNI 补丁
 │   ├── build-qt6.sh              # 源码编译 qtbase 6.6.3 + JNI 补丁
-│   ├── build-native.sh           # libtorrent/libqbt 编译
+│   ├── check-native-compat.py    # 原生库 Android API 兼容性检查
 │   ├── patch-libtorrent.py       # libtorrent CA 路径补丁
 │   ├── smoke-functional.sh       # 真机功能测试
 │   └── patches/

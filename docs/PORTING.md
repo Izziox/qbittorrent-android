@@ -45,7 +45,9 @@
 
 **问题**：NDK r27 用 API 24 编译的二进制 TLS 对齐只有 8 字节，Android 16 linker 要求至少 64 字节。
 
-**解决**：libtorrent 与 qBittorrent 用 `ANDROID_PLATFORM=android-35` 编译，自动获得 64 字节对齐。
+5.3.2 的 libtorrent 与 qBittorrent 使用 `ANDROID_PLATFORM=android-35` 编译。
+4.3.9 / 4.6.7 的当前构建使用 `ANDROID_API=28`，以兼容 Android 9，并通过 `STATIC_UNWIND=1` 静态链接 NDK libunwind，避免依赖旧系统未导出的 `_Unwind_*` 符号。
+这些变体还会在打包前运行 `ci/check-native-compat.py`，检查高版本 API 符号引用，并报告 ELF 页与 TLS 对齐问题。具体参数见构建工作流和 `Dockerfile`。
 
 ## 3. C++ 运行时不匹配
 
