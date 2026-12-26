@@ -83,6 +83,7 @@ public class MainActivity extends AppCompatActivity {
 
         requestStoragePermission();
         setupLogReceiver();
+        showVueTorrentCompatibilityWarningIfNeeded();
         startQbittorrentService();
         setupWebView();
         setupLongPressShortcut();
@@ -117,6 +118,30 @@ public class MainActivity extends AppCompatActivity {
 
         Intent intent = new Intent(this, QBittorrentService.class);
         ContextCompat.startForegroundService(this, intent);
+    }
+
+    private void showVueTorrentCompatibilityWarningIfNeeded() {
+        SharedPreferences prefs = getSharedPreferences("qbt_prefs", MODE_PRIVATE);
+        if (!"vuetorrent".equals(prefs.getString("webui_type", "vuetorrent"))
+                || !WebViewCompatibility.isVueTorrentUnsupported(this)) {
+            return;
+        }
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("VueTorrent 不兼容当前设备")
+                .setMessage(WebViewCompatibility.getVueTorrentWarning(this))
+                .setPositiveButton("切换为原版 WebUI", (dialog, which) -> {
+                    prefs.edit().putString("webui_type", "default").apply();
+                    writeWebUIPref("default");
+                    Intent intent = getPackageManager().getLaunchIntentForPackage(getPackageName());
+                    if (intent != null) {
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                    }
+                    finish();
+                    android.os.Process.killProcess(android.os.Process.myPid());
+                })
+                .setNegativeButton("继续使用 VueTorrent", null)
+                .show();
     }
 
     private void writeWebUIPref(String uiType) {

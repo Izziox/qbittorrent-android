@@ -31,17 +31,17 @@
 
 ## 下载
 
-当前 [release v1.2.3](https://github.com/Izziox/qbittorrent-android/releases/tag/v1.2.3) 仍提供 4.3.9 / 4.6.7 / 5.3.1；main 分支已支持 5.3.2，可通过 GitHub Actions 构建：
+当前构建工作流使用 qBittorrent 5.3.2 作为普通版，并为 Android 9 设备提供 4.3.9 与 4.6.7 的 legacy 兼容版：
 
 | 版本 | 包名 | 应用名 | 说明 |
 |---|---|---|---|
-| **5.3.2** | `com.qbittorrent.android` | qBittorrent | 最新构建，推荐 |
-| 4.6.7 | `com.qbittorrent.android.qb467` | qBittorrent 4.6.7 | Qt5 + libtorrent 2.0 |
-| 4.3.9 | `com.qbittorrent.android.qb439` | qBittorrent 4.3.9 | Qt5 + libtorrent 1.2 |
+| **5.3.2** | `com.qbittorrent.android` | qBittorrent | 普通版，推荐 |
+| 4.6.7 | `com.qbittorrent.android.qb467` | qBittorrent 4.6.7 | legacy，Android 9+ |
+| 4.3.9 | `com.qbittorrent.android.qb439` | qBittorrent 4.3.9 | legacy，Android 9+ |
 
-- 文件命名：`qbittorrent-android-<版本>-v<tag>.apk`
+- 文件命名：普通版为 `qbittorrent-android-qb<版本>-v<tag>.apk`，legacy 版带有 `-legacy`
 - 仅支持 **arm64-v8a**；安装下限 Android 7.0，实测 Android 11 及以上
-- 5.2.3 / 5.2.4 / 5.3.0 可从历史 release 获取，包名见 [FAQ](docs/FAQ.md)
+- 历史版本仍可从旧 release 获取，包名见 [FAQ](docs/FAQ.md)
 - 构建矩阵支持的完整版本见 [构建指南](docs/BUILDING.md)
 
 > 不推荐进行 PT 下载，强行使用后果自负。
@@ -63,7 +63,7 @@
 
 ## 构建
 
-- **推荐**：GitHub Actions 工作流 `Build qBittorrent Android APK`（`all` 或单版本）
+- **推荐**：GitHub Actions 工作流 `Build qBittorrent Android APK`（`all` 或单版本，all 为 3 个版本）
 - **本地**：`./scripts/prepare-sources.sh <版本>` + Docker + Gradle
 
 签名、Qt 运行时库、本地构建步骤与目录结构见 [docs/BUILDING.md](docs/BUILDING.md)。

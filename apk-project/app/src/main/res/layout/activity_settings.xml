@@ -2,68 +2,29 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5"
-    android:fillViewport="true">
+    android:background="@color/colorBackground"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingBottom="24dp">
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:layout_height="wrap_content">
 
-        <!-- 标题栏 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="24dp"
-            android:layout_marginTop="8dp">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="设置"
-                android:textSize="28sp"
-                android:textStyle="bold"
-                android:textColor="#1a1a1a" />
-
-            <TextView
-                android:id="@+id/tvVersion"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="v"
-                android:textSize="12sp"
-                android:textColor="#999999" />
-        </LinearLayout>
-
-        <!-- WebUI 设置 分组 -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="WEBUI"
-            android:textSize="12sp"
-            android:textColor="#1D7DD4"
-            android:textStyle="bold"
-            android:letterSpacing="0.1"
-            android:layout_marginBottom="8dp" />
-
-        <LinearLayout
-            android:id="@+id/cardWebUI"
+        <com.qbittorrent.android.ContentLayout
+            android:layout_gravity="top|center_horizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/card_bg"
-            android:layout_marginBottom="20dp"
-            android:animateLayoutChanges="true">
+            android:paddingStart="@dimen/screen_horizontal_padding"
+            android:paddingTop="24dp"
+            android:paddingEnd="@dimen/screen_horizontal_padding">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:padding="16dp">
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -74,301 +35,294 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="当前 WebUI"
-                        android:textSize="14sp"
-                        android:textColor="#666666" />
+                        android:text="设置"
+                        android:textColor="@color/colorOnSurface"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="管理 WebUI、网络和存储"
+                        android:textColor="@color/colorOnSurfaceVariant"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvVersion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/card_bg"
+                    android:paddingStart="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="6dp"
+                    android:text="v"
+                    android:textColor="@color/colorOnSurfaceVariant"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:layout_marginBottom="10dp"
+                android:text="界面"
+                android:textColor="@color/colorPrimary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/cardWebUI"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/card_bg"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="当前 WebUI"
+                    android:textColor="@color/colorOnSurfaceVariant"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/tvCurrentUI"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="加载中..."
+                        android:textColor="@color/colorOnSurface"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSwitchUI"
+                        style="@style/Widget.QBittorrent.Button.Outlined"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="加载中..."
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        android:textColor="#1a1a1a"
-                        android:layout_marginTop="2dp" />
+                        android:minHeight="@dimen/control_min_height"
+                        android:text="切换"
+                        android:textAllCaps="false"
+                        android:textSize="14sp" />
                 </LinearLayout>
 
-                <Button
-                    android:id="@+id/btnSwitchUI"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="切换"
-                    android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/tvCompatibilityHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/info_bg"
+                    android:padding="12dp"
+                    android:text="当前 WebView 版本较旧，VueTorrent 可能无法加载。"
+                    android:textColor="@color/colorWarning"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
             </LinearLayout>
-        </LinearLayout>
 
-        <!-- 端口设置 分组 -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="网络"
-            android:textSize="12sp"
-            android:textColor="#1D7DD4"
-            android:textStyle="bold"
-            android:letterSpacing="0.1"
-            android:layout_marginBottom="8dp" />
-
-        <LinearLayout
-            android:id="@+id/cardPort"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/card_bg"
-            android:layout_marginBottom="20dp"
-            android:animateLayoutChanges="true">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="10dp"
+                android:text="网络"
+                android:textColor="@color/colorPrimary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
             <LinearLayout
+                android:id="@+id/cardPort"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:padding="16dp">
+                android:background="@drawable/card_bg"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="WebUI 端口"
+                    android:textColor="@color/colorOnSurfaceVariant"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="重启 qBittorrent 后完全生效"
+                    android:textColor="@color/colorOnSurfaceVariant"
+                    android:textSize="12sp" />
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
                     android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="WebUI 端口"
-                        android:textSize="14sp"
-                        android:textColor="#666666" />
 
                     <EditText
                         android:id="@+id/etPort"
-                        android:layout_width="120dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                    android:minHeight="@dimen/control_min_height"
+                        android:background="@drawable/input_bg"
+                        android:hint="8080"
                         android:inputType="number"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
                         android:text="8080"
-                        android:textSize="18sp"
-                        android:textColor="#1a1a1a"
-                        android:textStyle="bold"
-                        android:backgroundTint="#1D7DD4"
-                        android:layout_marginTop="2dp" />
+                        android:textColor="@color/colorOnSurface"
+                        android:textColorHint="@color/colorOnSurfaceVariant"
+                        android:textSize="16sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSavePort"
+                        style="@style/Widget.QBittorrent.Button.Outlined"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/control_min_height"
+                        android:layout_marginTop="10dp"
+                        android:layout_gravity="end"
+                        android:text="保存"
+                        android:textAllCaps="false"
+                        android:textSize="14sp" />
                 </LinearLayout>
 
-                <Button
-                    android:id="@+id/btnSavePort"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="保存"
-                    android:textSize="14sp" />
+
             </LinearLayout>
-        </LinearLayout>
 
-        <!-- 下载路径 分组 -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="存储"
-            android:textSize="12sp"
-            android:textColor="#1D7DD4"
-            android:textStyle="bold"
-            android:letterSpacing="0.1"
-            android:layout_marginBottom="8dp" />
-
-        <LinearLayout
-            android:id="@+id/cardPath"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/card_bg"
-            android:layout_marginBottom="20dp"
-            android:animateLayoutChanges="true">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="10dp"
+                android:text="存储"
+                android:textColor="@color/colorPrimary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
             <LinearLayout
+                android:id="@+id/cardPath"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="@drawable/card_bg"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="@dimen/card_padding">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="默认下载路径"
-                    android:textSize="14sp"
-                    android:textColor="#666666" />
+                    android:textColor="@color/colorOnSurfaceVariant"
+                    android:textSize="13sp" />
 
-                <LinearLayout
+                <EditText
+                    android:id="@+id/etDownloadPath"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginTop="6dp">
+                    android:minHeight="@dimen/control_min_height"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/input_bg"
+                    android:ellipsize="end"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:singleLine="true"
+                    android:textColor="@color/colorOnSurface"
+                    android:textSize="16sp" />
 
-                    <EditText
-                        android:id="@+id/etDownloadPath"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:inputType="text"
-                        android:textSize="14sp"
-                        android:textColor="#1a1a1a"
-                        android:singleLine="true"
-                        android:backgroundTint="#1D7DD4" />
-
-                    <Button
-                        android:id="@+id/btnSavePath"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:text="保存"
-                        android:textSize="14sp"
-                        android:layout_marginStart="8dp" />
-                </LinearLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSavePath"
+                    style="@style/Widget.QBittorrent.Button.Outlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                        android:minHeight="@dimen/control_min_height"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="10dp"
+                    android:text="保存路径"
+                    android:textAllCaps="false"
+                    android:textSize="14sp" />
             </LinearLayout>
-        </LinearLayout>
-
-        <!-- 关于 分组 -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="关于"
-            android:textSize="12sp"
-            android:textColor="#1D7DD4"
-            android:textStyle="bold"
-            android:letterSpacing="0.1"
-            android:layout_marginBottom="8dp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/card_bg"
-            android:layout_marginBottom="20dp"
-            android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="qBittorrent for Android"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#1a1a1a" />
-
-            <TextView
-                android:id="@+id/tvAppVersion"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="版本"
-                android:textSize="14sp"
-                android:textColor="#666666"
-                android:layout_marginTop="4dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="项目主页"
-                android:textSize="14sp"
-                android:textColor="#1D7DD4"
-                android:textStyle="bold"
-                android:layout_marginTop="12dp" />
-
-            <TextView
-                android:id="@+id/tvProjectUrl"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="https://github.com/Izziox/qbittorrent-android"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="10dp"
+                android:text="关于"
+                android:textColor="@color/colorPrimary"
                 android:textSize="13sp"
-                android:textColor="#1D7DD4"
-                android:autoLink="web"
-                android:layout_marginTop="2dp" />
+                android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="致谢"
-                android:textSize="14sp"
-                android:textColor="#1D7DD4"
-                android:textStyle="bold"
-                android:layout_marginTop="12dp" />
+                android:background="@drawable/card_bg"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="qBittorrent - 原始 BitTorrent 客户端"
-                android:textSize="13sp"
-                android:textColor="#666666"
-                android:layout_marginTop="4dp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="qBittorrent for Android"
+                    android:textColor="@color/colorOnSurface"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="https://www.qbittorrent.org"
-                android:textSize="12sp"
-                android:textColor="#1D7DD4"
-                android:autoLink="web" />
+                <TextView
+                    android:id="@+id/tvAppVersion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="版本"
+                    android:textColor="@color/colorOnSurfaceVariant"
+                    android:textSize="13sp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Qt - 跨平台应用框架"
-                android:textSize="13sp"
-                android:textColor="#666666"
-                android:layout_marginTop="6dp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="项目主页"
+                    android:textColor="@color/colorPrimary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="https://www.qt.io"
-                android:textSize="12sp"
-                android:textColor="#1D7DD4"
-                android:autoLink="web" />
+                <TextView
+                    android:id="@+id/tvProjectUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoLink="web"
+                    android:text="https://github.com/Izziox/qbittorrent-android"
+                    android:textColor="@color/colorPrimary"
+                    android:textSize="12sp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="libtorrent - BitTorrent 库"
-                android:textSize="13sp"
-                android:textColor="#666666"
-                android:layout_marginTop="6dp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="致谢"
+                    android:textColor="@color/colorPrimary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="https://www.libtorrent.org"
-                android:textSize="12sp"
-                android:textColor="#1D7DD4"
-                android:autoLink="web" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="OpenSSL - 加密库"
-                android:textSize="13sp"
-                android:textColor="#666666"
-                android:layout_marginTop="6dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="https://www.openssl.org"
-                android:textSize="12sp"
-                android:textColor="#1D7DD4"
-                android:autoLink="web" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="VueTorrent - Vue.js WebUI"
-                android:textSize="13sp"
-                android:textColor="#666666"
-                android:layout_marginTop="6dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="https://github.com/WDaan/VueTorrent"
-                android:textSize="12sp"
-                android:textColor="#1D7DD4"
-                android:autoLink="web" />
-        </LinearLayout>
-
-    </LinearLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="qBittorrent · Qt · libtorrent · OpenSSL · VueTorrent"
+                    android:textColor="@color/colorOnSurfaceVariant"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </com.qbittorrent.android.ContentLayout>
+    </FrameLayout>
 </ScrollView>

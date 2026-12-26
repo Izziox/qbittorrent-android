@@ -2,27 +2,22 @@
 
 ## 支持的版本
 
-| qBittorrent | libtorrent | Qt | C++ 标准 | Gradle flavor |
-|---|---|---|---|---|
-| 4.3.9 | 1.2.20 | 5.15.2 | 17 | `v439` |
-| 4.6.7 | 2.0.10 | 5.15.2 | 17 | `v467` |
-| 5.2.3 | 2.0.14 | 6.6.3 | 20 | `v523` |
-| 5.2.4 | 2.0.14 | 6.6.3 | 20 | `v524` |
-| 5.3.0 | 2.0.14 | 6.6.3 | 20 | `v530` |
-| 5.3.1 | 2.0.14 | 6.6.3 | 20 | `v531` |
-| 5.3.2 | 2.0.14 | 6.6.3 | 20 | `v532` |
+| qBittorrent | 构建类型 | libtorrent | Qt | C++ 标准 | Gradle flavor |
+|---|---|---|---|---|---|
+| 4.3.9 | legacy | 1.2.20 | 5.15.2 | 17 | `v439` |
+| 4.6.7 | legacy | 2.0.10 | 5.15.2 | 17 | `v467` |
+| 5.3.2 | 普通版 | 2.0.14 | 6.6.3 | 20 | `v532` |
 
-CI 产物命名 `qbittorrent-android-qb<版本>-<ref>.apk`；release 资产命名
-`qbittorrent-android-<版本>-v<tag>.apk`。
+CI 产物命名为普通版 `qbittorrent-android-qb<版本>-<ref>.apk`，legacy 版文件名带有 `-legacy`。
 
 ## 方式一：GitHub Actions（推荐）
 
 1. 打开仓库 Actions 页面，选择 `Build qBittorrent Android APK`
-2. `Run workflow`，选择要构建的版本（`all` = 六个版本并行）
+2. `Run workflow`，选择要构建的版本（`all` = 三个版本并行）
 3. 单变体实测约 15 分钟；`all` 为矩阵并行，整体时间取决于 runner 排队与并发
 4. 在 Artifacts 页面下载对应 APK
 
-推送 `v*` tag 会自动构建全部六个版本（发版后会触发一次，按需取消）。
+推送 `v*` tag 会自动构建这三个版本（发版后会触发一次，按需取消）。
 
 > **Qt 运行时库**由单独的 `Build Qt runtime libs` 工作流（`build-qt.yml`）编译，
 > 实测 qt6 约 7 分钟，产物提交在 `third-party/`。**只有改动 Qt 补丁
@@ -60,7 +55,7 @@ release 包使用固定密钥签名；否则每次 CI 构建的 debug key 都不
 
 ```bash
 # 下载源码 + 应用移植补丁（同时会下载 OpenSSL/Boost）
-./scripts/prepare-sources.sh 5.3.2        # 或 4.3.9 / 4.6.7 / 5.2.3 / 5.2.4 / 5.3.0 / 5.3.1
+./scripts/prepare-sources.sh 5.3.2        # 或 4.3.9 / 4.6.7
 ```
 
 SDK/NDK 的三个 zip（platform-34 / build-tools 34 / NDK r27b）如未提前放入 `docker-sources/`，
@@ -69,15 +64,15 @@ SDK/NDK 的三个 zip（platform-34 / build-tools 34 / NDK r27b）如未提前�
 ### 编译原生库
 
 ```bash
-# qb 5.2.3 / 5.2.4 / 5.3.0 / 5.3.1 / 5.3.2 (Qt6)
+# qb 5.3.2 (Qt6，普通版)
 docker build -t qbittorrent-android \
   --build-arg QT_KIND=qt6 --build-arg QT_VERSION=6.6.3 \
   --build-arg CXX_STANDARD=20 --build-arg EXTRA_CMAKE_FLAGS=-DSTACKTRACE=OFF .
 
-# qb 4.3.9 / 4.6.7 (Qt5)
+# qb 4.3.9 / 4.6.7 (Qt5，legacy)
 docker build -t qbittorrent-android \
   --build-arg QT_KIND=qt5 --build-arg QT_VERSION=5.15.2 \
-  --build-arg CXX_STANDARD=17 .
+  --build-arg CXX_STANDARD=17 --build-arg LEGACY_UNWIND=1 --build-arg ANDROID_API=28 .
 ```
 
 ### 提取产物
@@ -96,7 +91,8 @@ cp build-output/libqbt_arm64-v8a.so apk-project/app/src/main/jniLibs/arm64-v8a/l
 cp build-output/*.so apk-project/app/src/main/jniLibs/arm64-v8a/
 
 cd apk-project
-./gradlew assembleV531Release    # 或 assembleV439Release / assembleV467Release ...
+./gradlew assembleV532Release    # 普通版
+./gradlew assembleV439Release -PlegacyBuild    # 或 assembleV467Release -PlegacyBuild
 ```
 
 产物位于 `apk-project/app/build/outputs/apk/<flavor>/release/app-<flavor>-release.apk`。

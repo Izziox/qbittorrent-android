@@ -10,6 +10,7 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class WelcomeActivity extends AppCompatActivity {
@@ -18,6 +19,7 @@ public class WelcomeActivity extends AppCompatActivity {
     private EditText etPath;
     private LinearLayout cardVuetorrent;
     private LinearLayout cardDefault;
+    private TextView tvCompatibilityHint;
     private String selectedUI = "vuetorrent";
 
     @Override
@@ -32,6 +34,7 @@ public class WelcomeActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_welcome);
+        PageAppearance.apply(this);
 
         TextView title = findViewById(R.id.tvWelcomeTitle);
         AlphaAnimation fadeIn = new AlphaAnimation(0f, 1f);
@@ -42,6 +45,9 @@ public class WelcomeActivity extends AppCompatActivity {
         etPath = findViewById(R.id.etWelcomePath);
         cardVuetorrent = findViewById(R.id.cardVuetorrent);
         cardDefault = findViewById(R.id.cardDefault);
+        tvCompatibilityHint = findViewById(R.id.tvCompatibilityHint);
+        cardVuetorrent.setClipToOutline(true);
+        cardDefault.setClipToOutline(true);
 
         // 默认下载路径
         etPath.setText(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath());
@@ -59,6 +65,7 @@ public class WelcomeActivity extends AppCompatActivity {
 
         // 默认选中 VueTorrent
         cardVuetorrent.setBackgroundResource(R.drawable.card_selected_bg);
+        updateCompatibilityHint();
 
         findViewById(R.id.btnStart).setOnClickListener(v -> startApp());
     }
@@ -84,6 +91,21 @@ public class WelcomeActivity extends AppCompatActivity {
             return;
         }
 
+        if ("vuetorrent".equals(selectedUI)
+                && WebViewCompatibility.isVueTorrentUnsupported(this)) {
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle("VueTorrent 不兼容当前设备")
+                    .setMessage(WebViewCompatibility.getVueTorrentWarning(this))
+                    .setPositiveButton("切换为原版 WebUI", (dialog, which) -> {
+                        selectedUI = "default";
+                        cardDefault.setBackgroundResource(R.drawable.card_selected_bg);
+                        cardVuetorrent.setBackgroundResource(R.drawable.card_bg);
+                    })
+                    .setNegativeButton("取消", null)
+                    .show();
+            return;
+        }
+
         SharedPreferences prefs = getSharedPreferences("qbt_prefs", MODE_PRIVATE);
         prefs.edit()
                 .putString("webui_type", selectedUI)
@@ -96,4 +118,11 @@ public class WelcomeActivity extends AppCompatActivity {
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         finish();
     }
+
+    private void updateCompatibilityHint() {
+        if (tvCompatibilityHint == null) return;
+        tvCompatibilityHint.setVisibility(WebViewCompatibility.isVueTorrentUnsupported(this)
+                ? View.VISIBLE : View.GONE);
+    }
+
 }

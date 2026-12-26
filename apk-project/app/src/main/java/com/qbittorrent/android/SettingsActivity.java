@@ -1,6 +1,6 @@
 package com.qbittorrent.android;
 
-import android.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
@@ -24,18 +24,14 @@ public class SettingsActivity extends AppCompatActivity {
     private Button btnSavePort;
     private EditText etDownloadPath;
     private Button btnSavePath;
+    private TextView tvCompatibilityHint;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // 浅色状态栏
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-            getWindow().setStatusBarColor(0xFFFAFAFA);
-        }
-
         setContentView(R.layout.activity_settings);
+        PageAppearance.apply(this);
 
         tvCurrentUI = findViewById(R.id.tvCurrentUI);
         btnSwitchUI = findViewById(R.id.btnSwitchUI);
@@ -43,6 +39,7 @@ public class SettingsActivity extends AppCompatActivity {
         btnSavePort = findViewById(R.id.btnSavePort);
         etDownloadPath = findViewById(R.id.etDownloadPath);
         btnSavePath = findViewById(R.id.btnSavePath);
+        tvCompatibilityHint = findViewById(R.id.tvCompatibilityHint);
 
         try {
             String ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
@@ -54,6 +51,13 @@ public class SettingsActivity extends AppCompatActivity {
         updateCurrentUI();
         loadPort();
         loadDownloadPath();
+
+        if ("vuetorrent".equals(getSharedPreferences("qbt_prefs", MODE_PRIVATE)
+                .getString("webui_type", "vuetorrent"))
+                && WebViewCompatibility.isVueTorrentUnsupported(this)) {
+            showVueTorrentCompatibilityWarning();
+        }
+        updateCompatibilityHint();
 
         btnSwitchUI.setOnClickListener(v -> switchUI());
         btnSavePort.setOnClickListener(v -> savePort());
@@ -89,7 +93,13 @@ public class SettingsActivity extends AppCompatActivity {
         String newUI = "vuetorrent".equals(current) ? "default" : "vuetorrent";
         String newName = "vuetorrent".equals(newUI) ? "VueTorrent" : "默认 WebUI";
 
-        new AlertDialog.Builder(this)
+        if ("vuetorrent".equals(newUI)
+                && WebViewCompatibility.isVueTorrentUnsupported(this)) {
+            showVueTorrentCompatibilityWarning();
+            return;
+        }
+
+        new MaterialAlertDialogBuilder(this)
                 .setTitle("切换 WebUI")
                 .setMessage("切换为 " + newName + "，应用将重启")
                 .setPositiveButton("确认", (dialog, which) -> {
@@ -135,6 +145,24 @@ public class SettingsActivity extends AppCompatActivity {
                 .show();
     }
 
+    private void showVueTorrentCompatibilityWarning() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("VueTorrent 不兼容当前设备")
+                .setMessage(WebViewCompatibility.getVueTorrentWarning(this))
+                .setPositiveButton("切换为原版 WebUI", (dialog, which) -> switchUI())
+                .setNegativeButton("知道了", null)
+                .show();
+    }
+
+    private void updateCompatibilityHint() {
+        if (tvCompatibilityHint == null) return;
+        SharedPreferences prefs = getSharedPreferences("qbt_prefs", MODE_PRIVATE);
+        boolean visible = "vuetorrent".equals(prefs.getString("webui_type", "vuetorrent"))
+                && WebViewCompatibility.isVueTorrentUnsupported(this);
+        tvCompatibilityHint.setVisibility(visible ? View.VISIBLE : View.GONE);
+    }
+
+
     private void savePort() {
         String portStr = etPort.getText().toString().trim();
         if (portStr.isEmpty()) {
@@ -160,9 +188,11 @@ public class SettingsActivity extends AppCompatActivity {
         } catch (IOException ignored) {}
 
         final int newPort = port;
+        setSaving(btnSavePort, true, "保存中…");
         new Thread(() -> {
             int code = QbtApi.setPreferences(oldPort, "{\"web_ui_port\":" + newPort + "}");
             runOnUiThread(() -> {
+                setSaving(btnSavePort, false, "保存");
                 if (code == 200) {
                     Toast.makeText(this, "端口已改为 " + newPort + "（重启后生效）", Toast.LENGTH_SHORT).show();
                 } else {
@@ -191,9 +221,11 @@ public class SettingsActivity extends AppCompatActivity {
 
         int port = prefs.getInt("webui_port", 8080);
         // 通过 API 设置
+        setSaving(btnSavePath, true, "保存中…");
         new Thread(() -> {
             int code = QbtApi.setPreferences(port, "{\"save_path\":\"" + path.replace("\\", "\\\\") + "\"}");
             runOnUiThread(() -> {
+                setSaving(btnSavePath, false, "保存路径");
                 if (code == 200) {
                     Toast.makeText(this, "下载路径已更新", Toast.LENGTH_SHORT).show();
                 } else {
@@ -201,6 +233,11 @@ public class SettingsActivity extends AppCompatActivity {
                 }
             });
         }).start();
+    }
+
+    private void setSaving(Button button, boolean saving, String label) {
+        button.setEnabled(!saving);
+        button.setText(label);
     }
 
     /** 更新 qBittorrent.conf 中的某个 key */

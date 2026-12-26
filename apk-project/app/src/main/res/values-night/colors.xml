@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#90CAF9</color>
+    <color name="colorPrimaryDark">#64B5F6</color>
+    <color name="colorOnPrimary">#082033</color>
+    <color name="colorBackground">#101418</color>
+    <color name="colorSurface">#1B2229</color>
+    <color name="colorSurfaceVariant">#25303A</color>
+    <color name="colorOnSurface">#F1F5F8</color>
+    <color name="colorOnSurfaceVariant">#B8C3CC</color>
+    <color name="colorOutline">#42515E</color>
+    <color name="colorPrimaryContainer">#173A54</color>
+    <color name="colorWarningContainer">#3A2C0E</color>
+    <color name="colorWarning">#FFD166</color>
+    <color name="colorErrorContainer">#3D1C1C</color>
+    <color name="colorError">#FFB4AB</color>
+    <color name="colorControlHighlight">#338ABFFF</color>
+</resources>

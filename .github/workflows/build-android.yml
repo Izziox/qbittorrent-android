@@ -12,10 +12,6 @@ on:
           - all
           - '4.3.9'
           - '4.6.7'
-          - '5.2.3'
-          - '5.2.4'
-          - '5.3.0'
-          - '5.3.1'
           - '5.3.2'
   push:
     tags:
@@ -38,7 +34,7 @@ jobs:
         run: |
           requested="${{ inputs.qb_version }}"
           if [ -z "$requested" ] || [ "$requested" = "all" ]; then
-            echo 'matrix={"version":["4.3.9","4.6.7","5.2.3","5.2.4","5.3.0","5.3.1","5.3.2"]}' >> "$GITHUB_OUTPUT"
+            echo 'matrix={"include":[{"version":"4.3.9","legacy":true},{"version":"4.6.7","legacy":true},{"version":"5.3.2","legacy":false}]}' >> "$GITHUB_OUTPUT"
           else
             echo "matrix={\"version\":[\"$requested\"]}" >> "$GITHUB_OUTPUT"
           fi
@@ -54,7 +50,7 @@ jobs:
     env:
       # 每个变体的构建参数: qbittorrent / libtorrent / Qt / C++ 标准 / 额外 cmake 参数 / VueTorrent 版本
       # 4.3.9 需要 libtorrent 1.2.x 和 VueTorrent v0.13.0 (v1.0+ 要求 qb >= 4.4)
-      # 5.2.3 / 5.2.4 / 5.3.0 / 5.3.1 / 5.3.2 需要 Qt6 >= 6.6 和 C++20
+      # 5.3.2 需要 Qt6 >= 6.6 和 C++20
       QT5_VERSION: 5.15.2
       QT6_VERSION: 6.6.3
     steps:
@@ -85,6 +81,9 @@ jobs:
               echo "extra_lt_flags=-Wno-error=c++11-narrowing-const-ref -Wno-error=c++11-narrowing" >> $GITHUB_OUTPUT
               echo "flavor=v439"                   >> $GITHUB_OUTPUT
               echo "app_id=com.qbittorrent.android.qb439" >> $GITHUB_OUTPUT
+              echo "legacy=1"                         >> $GITHUB_OUTPUT
+              echo "android_api=28"                   >> $GITHUB_OUTPUT
+              echo "artifact_suffix=-legacy"           >> $GITHUB_OUTPUT
               ;;
             4.6.7)
               echo "qbt_ref=release-4.6.7"   >> $GITHUB_OUTPUT
@@ -96,54 +95,9 @@ jobs:
               echo "extra_lt_flags="         >> $GITHUB_OUTPUT
               echo "flavor=v467"             >> $GITHUB_OUTPUT
               echo "app_id=com.qbittorrent.android.qb467" >> $GITHUB_OUTPUT
-              ;;
-            5.2.3)
-              echo "qbt_ref=release-5.2.3"        >> $GITHUB_OUTPUT
-              echo "lt_ref=v2.0.14"               >> $GITHUB_OUTPUT
-              echo "qt_kind=qt6"                  >> $GITHUB_OUTPUT
-              echo "qt_version=$QT6_VERSION"      >> $GITHUB_OUTPUT
-              echo "cxx_standard=20"              >> $GITHUB_OUTPUT
-              # rcc zstd 问题由 ci/patches/5.2.3/040-rcc-no-zstd.patch 处理
-              echo "extra_flags=-DSTACKTRACE=OFF" >> $GITHUB_OUTPUT
-              echo "extra_lt_flags="              >> $GITHUB_OUTPUT
-              echo "flavor=v523"                  >> $GITHUB_OUTPUT
-              echo "app_id=com.qbittorrent.android.qb523" >> $GITHUB_OUTPUT
-              ;;
-            5.2.4)
-              echo "qbt_ref=release-5.2.4"        >> $GITHUB_OUTPUT
-              echo "lt_ref=v2.0.14"               >> $GITHUB_OUTPUT
-              echo "qt_kind=qt6"                  >> $GITHUB_OUTPUT
-              echo "qt_version=$QT6_VERSION"      >> $GITHUB_OUTPUT
-              echo "cxx_standard=20"              >> $GITHUB_OUTPUT
-              # rcc zstd 问题由 ci/patches/5.2.4/040-rcc-no-zstd.patch 处理
-              echo "extra_flags=-DSTACKTRACE=OFF" >> $GITHUB_OUTPUT
-              echo "extra_lt_flags="              >> $GITHUB_OUTPUT
-              echo "flavor=v524"                  >> $GITHUB_OUTPUT
-              echo "app_id=com.qbittorrent.android.qb524" >> $GITHUB_OUTPUT
-              ;;
-            5.3.0)
-              echo "qbt_ref=release-5.3.0"        >> $GITHUB_OUTPUT
-              echo "lt_ref=v2.0.14"               >> $GITHUB_OUTPUT
-              echo "qt_kind=qt6"                  >> $GITHUB_OUTPUT
-              echo "qt_version=$QT6_VERSION"      >> $GITHUB_OUTPUT
-              echo "cxx_standard=20"              >> $GITHUB_OUTPUT
-              # rcc zstd 问题由 ci/patches/5.3.0/040-rcc-no-zstd.patch 处理
-              echo "extra_flags=-DSTACKTRACE=OFF" >> $GITHUB_OUTPUT
-              echo "extra_lt_flags="              >> $GITHUB_OUTPUT
-              echo "flavor=v530"                  >> $GITHUB_OUTPUT
-              echo "app_id=com.qbittorrent.android.qb530" >> $GITHUB_OUTPUT
-              ;;
-            5.3.1)
-              echo "qbt_ref=release-5.3.1"        >> $GITHUB_OUTPUT
-              echo "lt_ref=v2.0.14"               >> $GITHUB_OUTPUT
-              echo "qt_kind=qt6"                  >> $GITHUB_OUTPUT
-              echo "qt_version=$QT6_VERSION"      >> $GITHUB_OUTPUT
-              echo "cxx_standard=20"              >> $GITHUB_OUTPUT
-              # rcc zstd 问题由 ci/patches/5.3.1/040-rcc-no-zstd.patch 处理
-              echo "extra_flags=-DSTACKTRACE=OFF" >> $GITHUB_OUTPUT
-              echo "extra_lt_flags="              >> $GITHUB_OUTPUT
-              echo "flavor=v531"                  >> $GITHUB_OUTPUT
-              echo "app_id=com.qbittorrent.android" >> $GITHUB_OUTPUT
+              echo "legacy=1"                         >> $GITHUB_OUTPUT
+              echo "android_api=28"                   >> $GITHUB_OUTPUT
+              echo "artifact_suffix=-legacy"           >> $GITHUB_OUTPUT
               ;;
             5.3.2)
               echo "qbt_ref=release-5.3.2"        >> $GITHUB_OUTPUT
@@ -156,6 +110,9 @@ jobs:
               echo "extra_lt_flags="              >> $GITHUB_OUTPUT
               echo "flavor=v532"                  >> $GITHUB_OUTPUT
               echo "app_id=com.qbittorrent.android" >> $GITHUB_OUTPUT
+              echo "legacy=0"                         >> $GITHUB_OUTPUT
+              echo "android_api=35"                   >> $GITHUB_OUTPUT
+              echo "artifact_suffix="                 >> $GITHUB_OUTPUT
               ;;
             *)
               echo "Unknown version: ${{ matrix.version }}" >&2
@@ -244,6 +201,8 @@ jobs:
             --build-arg CXX_STANDARD=${{ steps.params.outputs.cxx_standard }} \
             --build-arg EXTRA_CMAKE_FLAGS="${{ steps.params.outputs.extra_flags }}" \
             --build-arg EXTRA_LT_CXXFLAGS="${{ steps.params.outputs.extra_lt_flags }}" \
+            --build-arg LEGACY_UNWIND="${{ steps.params.outputs.legacy }}" \
+            --build-arg ANDROID_API="${{ steps.params.outputs.android_api }}" \
             .
 
       - name: Extract build artifacts
@@ -304,6 +263,13 @@ jobs:
           [ "$missing" = "0" ] || exit 1
           echo "All non-system dependencies present"
 
+      - name: Check legacy native compatibility
+        if: steps.params.outputs.legacy == '1'
+        run: |
+          python3 ci/check-native-compat.py \
+            apk-project/app/src/main/jniLibs/arm64-v8a \
+            28
+
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -341,19 +307,23 @@ jobs:
           chmod +x gradlew
           TASK="assemble$(echo '${{ steps.params.outputs.flavor }}' | sed 's/^v/V/')Release"
           echo "gradle task: $TASK"
-          ./gradlew "$TASK"
+          if [ "${{ steps.params.outputs.legacy }}" = "1" ]; then
+            ./gradlew "$TASK" -PlegacyBuild
+          else
+            ./gradlew "$TASK"
+          fi
 
       - name: Rename APK
         run: |
           FLAVOR="${{ steps.params.outputs.flavor }}"
           SRC="apk-project/app/build/outputs/apk/${FLAVOR}/release/app-${FLAVOR}-release.apk"
-          DST="qbittorrent-android-qb${{ matrix.version }}-${{ steps.version.outputs.version }}.apk"
+          DST="qbittorrent-android-qb${{ matrix.version }}${{ steps.params.outputs.artifact_suffix }}-${{ steps.version.outputs.version }}.apk"
           mv "$SRC" "$DST"
           echo "APK: $DST"
 
       - name: Verify APK signature and package id
         run: |
-          APK="qbittorrent-android-qb${{ matrix.version }}-${{ steps.version.outputs.version }}.apk"
+          APK="qbittorrent-android-qb${{ matrix.version }}${{ steps.params.outputs.artifact_suffix }}-${{ steps.version.outputs.version }}.apk"
           APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)
           "$APKSIGNER" verify --print-certs "$APK" | head -6
@@ -363,6 +333,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: qbittorrent-android-qb${{ matrix.version }}
-          path: qbittorrent-android-qb${{ matrix.version }}-${{ steps.version.outputs.version }}.apk
+          name: qbittorrent-android-qb${{ matrix.version }}${{ steps.params.outputs.artifact_suffix }}
+          path: qbittorrent-android-qb${{ matrix.version }}${{ steps.params.outputs.artifact_suffix }}-${{ steps.version.outputs.version }}.apk
           retention-days: 90
